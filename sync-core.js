@@ -5,7 +5,7 @@ const blank=()=>({cards:{},days:{},attempts:0,correct:0,passages:{}});
 const clone=x=>JSON.parse(JSON.stringify(x));
 const count=x=>Number.isSafeInteger(x)&&x>=0?x:0;
 const cardId=k=>/^[gvk]\d{1,4}$/.test(k);
-const passageId=k=>/^[rl]\d{1,3}$/.test(k);
+const passageId=k=>/^(?:[rl]|a[rl])\d{1,3}$/.test(k);
 const dateId=k=>/^\d{4}-\d{2}-\d{2}$/.test(k);
 const tally=(c,k)=>count(c?.[k]);
 function cardCopy(c){const v={step:c.step,due:c.due};if('right' in c||'wrong' in c){v.right=tally(c,'right');v.wrong=tally(c,'wrong')}return v}

@@ -19,3 +19,10 @@ assert.equal(core.diff(empty,empty),null);
 assert.equal(core.diff({...guest,theme:'light'},{...guest,theme:'dark'}),null);
 assert.deepEqual(core.reduce([['mobile',mobile],['desktop',desktop]]).attempts,2);
 console.log('PASS: concurrent desktop/mobile updates, retry deduplication, legacy backup migration, ordering, deletion, theme isolation.');
+
+const a=core.diff(empty,{...empty,attempts:3,correct:3,passages:{ar0:true}},500);
+const b=core.diff(empty,{...empty,attempts:3,correct:3,passages:{al9:true}},600);
+assert.deepEqual(core.reduce([['a',a],['b',b],['a',a]]).passages,{ar0:true,al9:true});
+assert.deepEqual(core.legacy({...empty,passages:{ar1:true,al2:true}}).passages,{ar1:true,al2:true});
+assert.deepEqual(core.clean({...empty,passages:{bad:true}}).passages,{});
+console.log('PASS: advanced reading/listening mastery synchronizes and imports.');
