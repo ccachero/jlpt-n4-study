@@ -47,3 +47,7 @@ Daily plans prioritize due weak cards and reserve up to five slots for new items
 ## v1.3 — Timed mock exams
 
 Quick (20-minute) and full-timing (115-minute) practice mocks use original questions. Full-timing section limits are 25/55/35 minutes, consistent with https://www.jlpt.jp/e/guideline/testsections.html, but question counts, question types, listening controls and scoring are not official. Answers remain hidden until the end; section deadlines use wall-clock time (including background tabs), skipped questions count as incorrect, and completed attempts feed existing quiz accuracy and adaptive review. The in-progress mock is held in memory and is lost on reload or account switch. No new database collections or permissions.
+
+## v1.4 — Comprehension lab
+
+Six new longer original reading passages (18 questions), plus three-question practice for all ten existing prerecorded listening dialogues (30 questions, 20 new). Reading covers information searches, communication, inference and everyday narratives. Listening supports 0.8×, 1× and 1.15× playback in practice mode, plus a single-play normal-speed challenge. Transcripts and explanations unlock after submission. Perfect scores mark advanced lessons complete in the existing synchronized passage map (IDs ar0–ar5 and al0–al9). Existing audio is reused, not browser-generated; this release adds comprehension questions rather than new recordings. No Firebase credentials or rule changes.
