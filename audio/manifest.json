@@ -1,0 +1,1766 @@
+[
+  {
+    "id": "g0",
+    "source": "日本語をもっと話したいです。",
+    "kind": "grammar",
+    "length": 1.99,
+    "bytes": 12476
+  },
+  {
+    "id": "g1",
+    "source": "京都に行ったことがあります。",
+    "kind": "grammar",
+    "length": 1.92,
+    "bytes": 12044
+  },
+  {
+    "id": "g2",
+    "source": "音楽を聞きながら勉強します。",
+    "kind": "grammar",
+    "length": 2.25,
+    "bytes": 14060
+  },
+  {
+    "id": "g3",
+    "source": "休みの日は映画を見たり、買い物をしたりします。",
+    "kind": "grammar",
+    "length": 3.94,
+    "bytes": 24284
+  },
+  {
+    "id": "g4",
+    "source": "電車で財布を忘れてしまいました。",
+    "kind": "grammar",
+    "length": 2.44,
+    "bytes": 15212
+  },
+  {
+    "id": "g5",
+    "source": "旅行の前にホテルを予約しておきます。",
+    "kind": "grammar",
+    "length": 2.84,
+    "bytes": 17660
+  },
+  {
+    "id": "g6",
+    "source": "この料理を食べてみます。",
+    "kind": "grammar",
+    "length": 1.69,
+    "bytes": 10748
+  },
+  {
+    "id": "g7",
+    "source": "窓が開けてあります。",
+    "kind": "grammar",
+    "length": 1.4,
+    "bytes": 9020
+  },
+  {
+    "id": "g8",
+    "source": "今、駅で友達を待っています。",
+    "kind": "grammar",
+    "length": 2.91,
+    "bytes": 18092
+  },
+  {
+    "id": "g9",
+    "source": "明日早く起きなければなりません。",
+    "kind": "grammar",
+    "length": 2.3,
+    "bytes": 14348
+  },
+  {
+    "id": "g10",
+    "source": "今日は会社に行かなくてもいいです。",
+    "kind": "grammar",
+    "length": 2.39,
+    "bytes": 14924
+  },
+  {
+    "id": "g11",
+    "source": "ここで写真を撮ってもいいですか。",
+    "kind": "grammar",
+    "length": 2.32,
+    "bytes": 14492
+  },
+  {
+    "id": "g12",
+    "source": "ここでたばこを吸ってはいけません。",
+    "kind": "grammar",
+    "length": 2.3,
+    "bytes": 14492
+  },
+  {
+    "id": "g13",
+    "source": "早く寝たほうがいいですよ。",
+    "kind": "grammar",
+    "length": 1.9,
+    "bytes": 12044
+  },
+  {
+    "id": "g14",
+    "source": "来年N4を受けるつもりです。",
+    "kind": "grammar",
+    "length": 2.09,
+    "bytes": 13196
+  },
+  {
+    "id": "g15",
+    "source": "来週大阪に行く予定です。",
+    "kind": "grammar",
+    "length": 2.18,
+    "bytes": 13628
+  },
+  {
+    "id": "g16",
+    "source": "毎日漢字を練習することにしました。",
+    "kind": "grammar",
+    "length": 2.95,
+    "bytes": 18236
+  },
+  {
+    "id": "g17",
+    "source": "来月引っ越すことになりました。",
+    "kind": "grammar",
+    "length": 2.32,
+    "bytes": 14492
+  },
+  {
+    "id": "g18",
+    "source": "漢字が少し読めるようになりました。",
+    "kind": "grammar",
+    "length": 2.55,
+    "bytes": 15932
+  },
+  {
+    "id": "g19",
+    "source": "毎日日本語を読むようにしています。",
+    "kind": "grammar",
+    "length": 2.46,
+    "bytes": 15356
+  },
+  {
+    "id": "g20",
+    "source": "雨が降りそうです。",
+    "kind": "grammar",
+    "length": 1.2,
+    "bytes": 7724
+  },
+  {
+    "id": "g21",
+    "source": "明日は雨が降るそうです。",
+    "kind": "grammar",
+    "length": 1.81,
+    "bytes": 11468
+  },
+  {
+    "id": "g22",
+    "source": "駅の近くに新しい店ができたらしいです。",
+    "kind": "grammar",
+    "length": 3.46,
+    "bytes": 21260
+  },
+  {
+    "id": "g23",
+    "source": "電車が遅れるかもしれません。",
+    "kind": "grammar",
+    "length": 2.04,
+    "bytes": 12908
+  },
+  {
+    "id": "g24",
+    "source": "明日は晴れるでしょう。",
+    "kind": "grammar",
+    "length": 1.4,
+    "bytes": 9020
+  },
+  {
+    "id": "g25",
+    "source": "昨日食べすぎました。",
+    "kind": "grammar",
+    "length": 1.42,
+    "bytes": 9164
+  },
+  {
+    "id": "g26",
+    "source": "この本は読みやすいです。",
+    "kind": "grammar",
+    "length": 1.68,
+    "bytes": 10748
+  },
+  {
+    "id": "g27",
+    "source": "この漢字は覚えにくいです。",
+    "kind": "grammar",
+    "length": 1.9,
+    "bytes": 12044
+  },
+  {
+    "id": "g28",
+    "source": "駅に着いたら、電話してください。",
+    "kind": "grammar",
+    "length": 2.91,
+    "bytes": 18092
+  },
+  {
+    "id": "g29",
+    "source": "日本に行くなら、春がいいですよ。",
+    "kind": "grammar",
+    "length": 2.83,
+    "bytes": 17660
+  },
+  {
+    "id": "g30",
+    "source": "時間があれば、行きます。",
+    "kind": "grammar",
+    "length": 2.15,
+    "bytes": 13484
+  },
+  {
+    "id": "g31",
+    "source": "このボタンを押すと、ドアが開きます。",
+    "kind": "grammar",
+    "length": 2.93,
+    "bytes": 18236
+  },
+  {
+    "id": "g32",
+    "source": "日本で働くために、日本語を勉強しています。",
+    "kind": "grammar",
+    "length": 3.95,
+    "bytes": 24284
+  },
+  {
+    "id": "g33",
+    "source": "雨が降っているのに、出かけました。",
+    "kind": "grammar",
+    "length": 2.91,
+    "bytes": 18092
+  },
+  {
+    "id": "g34",
+    "source": "電車が遅れたので、遅刻しました。",
+    "kind": "grammar",
+    "length": 3.07,
+    "bytes": 18956
+  },
+  {
+    "id": "g35",
+    "source": "金曜日までに宿題を出してください。",
+    "kind": "grammar",
+    "length": 2.68,
+    "bytes": 16652
+  },
+  {
+    "id": "g36",
+    "source": "母が寝ている間に、掃除しました。",
+    "kind": "grammar",
+    "length": 3.25,
+    "bytes": 20108
+  },
+  {
+    "id": "g37",
+    "source": "寝る前に歯を磨きます。",
+    "kind": "grammar",
+    "length": 1.74,
+    "bytes": 11036
+  },
+  {
+    "id": "g38",
+    "source": "仕事が終わった後で、買い物に行きます。",
+    "kind": "grammar",
+    "length": 3.53,
+    "bytes": 21692
+  },
+  {
+    "id": "g39",
+    "source": "日本に来たばかりです。",
+    "kind": "grammar",
+    "length": 1.63,
+    "bytes": 10316
+  },
+  {
+    "id": "g40",
+    "source": "今、出かけるところです。",
+    "kind": "grammar",
+    "length": 2.36,
+    "bytes": 14780
+  },
+  {
+    "id": "g41",
+    "source": "バスより電車のほうが速いです。",
+    "kind": "grammar",
+    "length": 2.13,
+    "bytes": 13340
+  },
+  {
+    "id": "g42",
+    "source": "今日は昨日ほど寒くないです。",
+    "kind": "grammar",
+    "length": 2.09,
+    "bytes": 13196
+  },
+  {
+    "id": "g43",
+    "source": "雨が降っても行きます。",
+    "kind": "grammar",
+    "length": 1.59,
+    "bytes": 10172
+  },
+  {
+    "id": "g44",
+    "source": "明日行けるかどうか分かりません。",
+    "kind": "grammar",
+    "length": 2.21,
+    "bytes": 13772
+  },
+  {
+    "id": "g45",
+    "source": "ここで切符を買うことができます。",
+    "kind": "grammar",
+    "length": 2.42,
+    "bytes": 15068
+  },
+  {
+    "id": "g46",
+    "source": "友達に日本語を教えてもらいました。",
+    "kind": "grammar",
+    "length": 2.68,
+    "bytes": 16652
+  },
+  {
+    "id": "g47",
+    "source": "友達が駅まで送ってくれました。",
+    "kind": "grammar",
+    "length": 2.6,
+    "bytes": 16220
+  },
+  {
+    "id": "v0",
+    "source": "せいかつ",
+    "kind": "vocab",
+    "length": 0.83,
+    "bytes": 5564
+  },
+  {
+    "id": "v1",
+    "source": "しゅうかん",
+    "kind": "vocab",
+    "length": 0.72,
+    "bytes": 4844
+  },
+  {
+    "id": "v2",
+    "source": "準備",
+    "kind": "vocab",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "v3",
+    "source": "ようじ",
+    "kind": "vocab",
+    "length": 0.55,
+    "bytes": 3980
+  },
+  {
+    "id": "v4",
+    "source": "つごう",
+    "kind": "vocab",
+    "length": 0.63,
+    "bytes": 4412
+  },
+  {
+    "id": "v5",
+    "source": "よてい",
+    "kind": "vocab",
+    "length": 0.57,
+    "bytes": 3980
+  },
+  {
+    "id": "v6",
+    "source": "約束",
+    "kind": "vocab",
+    "length": 0.82,
+    "bytes": 5564
+  },
+  {
+    "id": "v7",
+    "source": "留守",
+    "kind": "vocab",
+    "length": 0.53,
+    "bytes": 3836
+  },
+  {
+    "id": "v8",
+    "source": "近所",
+    "kind": "vocab",
+    "length": 0.63,
+    "bytes": 4412
+  },
+  {
+    "id": "v9",
+    "source": "家賃",
+    "kind": "vocab",
+    "length": 0.56,
+    "bytes": 3980
+  },
+  {
+    "id": "v10",
+    "source": "引っ越す",
+    "kind": "vocab",
+    "length": 0.82,
+    "bytes": 5564
+  },
+  {
+    "id": "v11",
+    "source": "かたづける",
+    "kind": "vocab",
+    "length": 0.9,
+    "bytes": 5996
+  },
+  {
+    "id": "v12",
+    "source": "間に合う",
+    "kind": "vocab",
+    "length": 0.63,
+    "bytes": 4412
+  },
+  {
+    "id": "v13",
+    "source": "遅れる",
+    "kind": "vocab",
+    "length": 0.64,
+    "bytes": 4412
+  },
+  {
+    "id": "v14",
+    "source": "急ぐ",
+    "kind": "vocab",
+    "length": 0.56,
+    "bytes": 3980
+  },
+  {
+    "id": "v15",
+    "source": "直す",
+    "kind": "vocab",
+    "length": 0.61,
+    "bytes": 4268
+  },
+  {
+    "id": "v16",
+    "source": "壊れる",
+    "kind": "vocab",
+    "length": 0.65,
+    "bytes": 4556
+  },
+  {
+    "id": "v17",
+    "source": "落とす",
+    "kind": "vocab",
+    "length": 0.64,
+    "bytes": 4412
+  },
+  {
+    "id": "v18",
+    "source": "拾う",
+    "kind": "vocab",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "v19",
+    "source": "忘れ物",
+    "kind": "vocab",
+    "length": 0.89,
+    "bytes": 5996
+  },
+  {
+    "id": "v20",
+    "source": "駅員",
+    "kind": "vocab",
+    "length": 0.58,
+    "bytes": 3980
+  },
+  {
+    "id": "v21",
+    "source": "乗り換え",
+    "kind": "vocab",
+    "length": 0.79,
+    "bytes": 5276
+  },
+  {
+    "id": "v22",
+    "source": "ふつう",
+    "kind": "vocab",
+    "length": 0.58,
+    "bytes": 4124
+  },
+  {
+    "id": "v23",
+    "source": "きゅうこう",
+    "kind": "vocab",
+    "length": 0.76,
+    "bytes": 5132
+  },
+  {
+    "id": "v24",
+    "source": "とっきゅう",
+    "kind": "vocab",
+    "length": 0.68,
+    "bytes": 4700
+  },
+  {
+    "id": "v25",
+    "source": "運転",
+    "kind": "vocab",
+    "length": 0.59,
+    "bytes": 4124
+  },
+  {
+    "id": "v26",
+    "source": "こうつう",
+    "kind": "vocab",
+    "length": 0.71,
+    "bytes": 4844
+  },
+  {
+    "id": "v27",
+    "source": "どうろ",
+    "kind": "vocab",
+    "length": 0.57,
+    "bytes": 3980
+  },
+  {
+    "id": "v28",
+    "source": "こうさてん",
+    "kind": "vocab",
+    "length": 0.78,
+    "bytes": 5276
+  },
+  {
+    "id": "v29",
+    "source": "しんごう",
+    "kind": "vocab",
+    "length": 0.8,
+    "bytes": 5420
+  },
+  {
+    "id": "v30",
+    "source": "とちゅう",
+    "kind": "vocab",
+    "length": 0.6,
+    "bytes": 4124
+  },
+  {
+    "id": "v31",
+    "source": "出発",
+    "kind": "vocab",
+    "length": 0.82,
+    "bytes": 5564
+  },
+  {
+    "id": "v32",
+    "source": "とうちゃく",
+    "kind": "vocab",
+    "length": 0.75,
+    "bytes": 5132
+  },
+  {
+    "id": "v33",
+    "source": "乗る",
+    "kind": "vocab",
+    "length": 0.41,
+    "bytes": 3116
+  },
+  {
+    "id": "v34",
+    "source": "降りる",
+    "kind": "vocab",
+    "length": 0.51,
+    "bytes": 3692
+  },
+  {
+    "id": "v35",
+    "source": "通う",
+    "kind": "vocab",
+    "length": 0.57,
+    "bytes": 3980
+  },
+  {
+    "id": "v36",
+    "source": "とおる",
+    "kind": "vocab",
+    "length": 0.51,
+    "bytes": 3692
+  },
+  {
+    "id": "v37",
+    "source": "曲がる",
+    "kind": "vocab",
+    "length": 0.55,
+    "bytes": 3836
+  },
+  {
+    "id": "v38",
+    "source": "渡る",
+    "kind": "vocab",
+    "length": 0.56,
+    "bytes": 3980
+  },
+  {
+    "id": "v39",
+    "source": "戻る",
+    "kind": "vocab",
+    "length": 0.53,
+    "bytes": 3836
+  },
+  {
+    "id": "v40",
+    "source": "会社員",
+    "kind": "vocab",
+    "length": 0.71,
+    "bytes": 4844
+  },
+  {
+    "id": "v41",
+    "source": "会議",
+    "kind": "vocab",
+    "length": 0.53,
+    "bytes": 3836
+  },
+  {
+    "id": "v42",
+    "source": "せつめい",
+    "kind": "vocab",
+    "length": 0.77,
+    "bytes": 5276
+  },
+  {
+    "id": "v43",
+    "source": "連絡",
+    "kind": "vocab",
+    "length": 0.69,
+    "bytes": 4700
+  },
+  {
+    "id": "v44",
+    "source": "返事",
+    "kind": "vocab",
+    "length": 0.56,
+    "bytes": 3980
+  },
+  {
+    "id": "v45",
+    "source": "質問",
+    "kind": "vocab",
+    "length": 0.69,
+    "bytes": 4700
+  },
+  {
+    "id": "v46",
+    "source": "答え",
+    "kind": "vocab",
+    "length": 0.65,
+    "bytes": 4412
+  },
+  {
+    "id": "v47",
+    "source": "意見",
+    "kind": "vocab",
+    "length": 0.55,
+    "bytes": 3836
+  },
+  {
+    "id": "v48",
+    "source": "りゆう",
+    "kind": "vocab",
+    "length": 0.53,
+    "bytes": 3692
+  },
+  {
+    "id": "v49",
+    "source": "けいけん",
+    "kind": "vocab",
+    "length": 0.67,
+    "bytes": 4556
+  },
+  {
+    "id": "v50",
+    "source": "受付",
+    "kind": "vocab",
+    "length": 0.85,
+    "bytes": 5708
+  },
+  {
+    "id": "v51",
+    "source": "仕事",
+    "kind": "vocab",
+    "length": 0.7,
+    "bytes": 4844
+  },
+  {
+    "id": "v52",
+    "source": "ざんぎょう",
+    "kind": "vocab",
+    "length": 0.74,
+    "bytes": 4988
+  },
+  {
+    "id": "v53",
+    "source": "しゅっちょう",
+    "kind": "vocab",
+    "length": 0.85,
+    "bytes": 5708
+  },
+  {
+    "id": "v54",
+    "source": "そうだん",
+    "kind": "vocab",
+    "length": 0.66,
+    "bytes": 4556
+  },
+  {
+    "id": "v55",
+    "source": "調べる",
+    "kind": "vocab",
+    "length": 0.7,
+    "bytes": 4844
+  },
+  {
+    "id": "v56",
+    "source": "伝える",
+    "kind": "vocab",
+    "length": 0.65,
+    "bytes": 4556
+  },
+  {
+    "id": "v57",
+    "source": "決める",
+    "kind": "vocab",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "v58",
+    "source": "つづける",
+    "kind": "vocab",
+    "length": 0.74,
+    "bytes": 4988
+  },
+  {
+    "id": "v59",
+    "source": "手伝う",
+    "kind": "vocab",
+    "length": 0.68,
+    "bytes": 4700
+  },
+  {
+    "id": "v60",
+    "source": "りょうきん",
+    "kind": "vocab",
+    "length": 0.66,
+    "bytes": 4556
+  },
+  {
+    "id": "v61",
+    "source": "値段",
+    "kind": "vocab",
+    "length": 0.48,
+    "bytes": 3404
+  },
+  {
+    "id": "v62",
+    "source": "売り場",
+    "kind": "vocab",
+    "length": 0.6,
+    "bytes": 4124
+  },
+  {
+    "id": "v63",
+    "source": "品物",
+    "kind": "vocab",
+    "length": 0.8,
+    "bytes": 5420
+  },
+  {
+    "id": "v64",
+    "source": "現金",
+    "kind": "vocab",
+    "length": 0.67,
+    "bytes": 4556
+  },
+  {
+    "id": "v65",
+    "source": "お釣り",
+    "kind": "vocab",
+    "length": 0.55,
+    "bytes": 3836
+  },
+  {
+    "id": "v66",
+    "source": "ちゅうもん",
+    "kind": "vocab",
+    "length": 0.61,
+    "bytes": 4268
+  },
+  {
+    "id": "v67",
+    "source": "予約",
+    "kind": "vocab",
+    "length": 0.62,
+    "bytes": 4268
+  },
+  {
+    "id": "v68",
+    "source": "袋",
+    "kind": "vocab",
+    "length": 0.63,
+    "bytes": 4412
+  },
+  {
+    "id": "v69",
+    "source": "財布",
+    "kind": "vocab",
+    "length": 0.62,
+    "bytes": 4268
+  },
+  {
+    "id": "v70",
+    "source": "選ぶ",
+    "kind": "vocab",
+    "length": 0.53,
+    "bytes": 3692
+  },
+  {
+    "id": "v71",
+    "source": "払う",
+    "kind": "vocab",
+    "length": 0.56,
+    "bytes": 3980
+  },
+  {
+    "id": "v72",
+    "source": "足りる",
+    "kind": "vocab",
+    "length": 0.51,
+    "bytes": 3692
+  },
+  {
+    "id": "v73",
+    "source": "売れる",
+    "kind": "vocab",
+    "length": 0.53,
+    "bytes": 3692
+  },
+  {
+    "id": "v74",
+    "source": "比べる",
+    "kind": "vocab",
+    "length": 0.64,
+    "bytes": 4412
+  },
+  {
+    "id": "v75",
+    "source": "びょうき",
+    "kind": "vocab",
+    "length": 0.57,
+    "bytes": 3980
+  },
+  {
+    "id": "v76",
+    "source": "熱",
+    "kind": "vocab",
+    "length": 0.49,
+    "bytes": 3548
+  },
+  {
+    "id": "v77",
+    "source": "薬",
+    "kind": "vocab",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "v78",
+    "source": "医者",
+    "kind": "vocab",
+    "length": 0.52,
+    "bytes": 3692
+  },
+  {
+    "id": "v79",
+    "source": "歯医者",
+    "kind": "vocab",
+    "length": 0.69,
+    "bytes": 4700
+  },
+  {
+    "id": "v80",
+    "source": "具合",
+    "kind": "vocab",
+    "length": 0.48,
+    "bytes": 3404
+  },
+  {
+    "id": "v81",
+    "source": "気分",
+    "kind": "vocab",
+    "length": 0.48,
+    "bytes": 3548
+  },
+  {
+    "id": "v82",
+    "source": "心配",
+    "kind": "vocab",
+    "length": 0.77,
+    "bytes": 5132
+  },
+  {
+    "id": "v83",
+    "source": "元気",
+    "kind": "vocab",
+    "length": 0.59,
+    "bytes": 4124
+  },
+  {
+    "id": "v84",
+    "source": "じょうぶ",
+    "kind": "vocab",
+    "length": 0.56,
+    "bytes": 3980
+  },
+  {
+    "id": "v85",
+    "source": "眠い",
+    "kind": "vocab",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "v86",
+    "source": "痛い",
+    "kind": "vocab",
+    "length": 0.51,
+    "bytes": 3692
+  },
+  {
+    "id": "v87",
+    "source": "治る",
+    "kind": "vocab",
+    "length": 0.52,
+    "bytes": 3692
+  },
+  {
+    "id": "v88",
+    "source": "疲れる",
+    "kind": "vocab",
+    "length": 0.68,
+    "bytes": 4700
+  },
+  {
+    "id": "v89",
+    "source": "太る",
+    "kind": "vocab",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "v90",
+    "source": "最近",
+    "kind": "vocab",
+    "length": 0.73,
+    "bytes": 4988
+  },
+  {
+    "id": "v91",
+    "source": "今度",
+    "kind": "vocab",
+    "length": 0.6,
+    "bytes": 4124
+  },
+  {
+    "id": "v92",
+    "source": "しばらく",
+    "kind": "vocab",
+    "length": 0.78,
+    "bytes": 5276
+  },
+  {
+    "id": "v93",
+    "source": "さっき",
+    "kind": "vocab",
+    "length": 0.62,
+    "bytes": 4268
+  },
+  {
+    "id": "v94",
+    "source": "もうすぐ",
+    "kind": "vocab",
+    "length": 0.7,
+    "bytes": 4700
+  },
+  {
+    "id": "v95",
+    "source": "必ず",
+    "kind": "vocab",
+    "length": 0.71,
+    "bytes": 4844
+  },
+  {
+    "id": "v96",
+    "source": "特に",
+    "kind": "vocab",
+    "length": 0.61,
+    "bytes": 4268
+  },
+  {
+    "id": "v97",
+    "source": "だいたい",
+    "kind": "vocab",
+    "length": 0.64,
+    "bytes": 4412
+  },
+  {
+    "id": "v98",
+    "source": "じゅうぶん",
+    "kind": "vocab",
+    "length": 0.61,
+    "bytes": 4268
+  },
+  {
+    "id": "v99",
+    "source": "てんきよほう",
+    "kind": "vocab",
+    "length": 0.98,
+    "bytes": 6428
+  },
+  {
+    "id": "v100",
+    "source": "たいふう",
+    "kind": "vocab",
+    "length": 0.65,
+    "bytes": 4556
+  },
+  {
+    "id": "v101",
+    "source": "雲",
+    "kind": "vocab",
+    "length": 0.53,
+    "bytes": 3692
+  },
+  {
+    "id": "v102",
+    "source": "風",
+    "kind": "vocab",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "v103",
+    "source": "晴れる",
+    "kind": "vocab",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "v104",
+    "source": "曇る",
+    "kind": "vocab",
+    "length": 0.53,
+    "bytes": 3836
+  },
+  {
+    "id": "v105",
+    "source": "試験",
+    "kind": "vocab",
+    "length": 0.57,
+    "bytes": 3980
+  },
+  {
+    "id": "v106",
+    "source": "ごうかく",
+    "kind": "vocab",
+    "length": 0.77,
+    "bytes": 5132
+  },
+  {
+    "id": "v107",
+    "source": "宿題",
+    "kind": "vocab",
+    "length": 0.69,
+    "bytes": 4700
+  },
+  {
+    "id": "v108",
+    "source": "れんしゅう",
+    "kind": "vocab",
+    "length": 0.65,
+    "bytes": 4556
+  },
+  {
+    "id": "v109",
+    "source": "きょうかしょ",
+    "kind": "vocab",
+    "length": 0.79,
+    "bytes": 5420
+  },
+  {
+    "id": "v110",
+    "source": "辞書",
+    "kind": "vocab",
+    "length": 0.61,
+    "bytes": 4268
+  },
+  {
+    "id": "v111",
+    "source": "ぶんぽう",
+    "kind": "vocab",
+    "length": 0.71,
+    "bytes": 4844
+  },
+  {
+    "id": "v112",
+    "source": "漢字",
+    "kind": "vocab",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "v113",
+    "source": "発音",
+    "kind": "vocab",
+    "length": 0.62,
+    "bytes": 4412
+  },
+  {
+    "id": "v114",
+    "source": "意味",
+    "kind": "vocab",
+    "length": 0.41,
+    "bytes": 3116
+  },
+  {
+    "id": "v115",
+    "source": "習う",
+    "kind": "vocab",
+    "length": 0.53,
+    "bytes": 3836
+  },
+  {
+    "id": "v116",
+    "source": "覚える",
+    "kind": "vocab",
+    "length": 0.64,
+    "bytes": 4412
+  },
+  {
+    "id": "v117",
+    "source": "間違える",
+    "kind": "vocab",
+    "length": 0.79,
+    "bytes": 5276
+  },
+  {
+    "id": "v118",
+    "source": "ふくしゅう",
+    "kind": "vocab",
+    "length": 0.75,
+    "bytes": 5132
+  },
+  {
+    "id": "v119",
+    "source": "よしゅう",
+    "kind": "vocab",
+    "length": 0.62,
+    "bytes": 4268
+  },
+  {
+    "id": "k0",
+    "source": "会社",
+    "kind": "kanji",
+    "length": 0.69,
+    "bytes": 4700
+  },
+  {
+    "id": "k1",
+    "source": "社会",
+    "kind": "kanji",
+    "length": 0.7,
+    "bytes": 4844
+  },
+  {
+    "id": "k2",
+    "source": "店員",
+    "kind": "kanji",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "k3",
+    "source": "売店",
+    "kind": "kanji",
+    "length": 0.6,
+    "bytes": 4124
+  },
+  {
+    "id": "k4",
+    "source": "駅前",
+    "kind": "kanji",
+    "length": 0.74,
+    "bytes": 4988
+  },
+  {
+    "id": "k5",
+    "source": "電車",
+    "kind": "kanji",
+    "length": 0.62,
+    "bytes": 4268
+  },
+  {
+    "id": "k6",
+    "source": "自転車",
+    "kind": "kanji",
+    "length": 0.79,
+    "bytes": 5276
+  },
+  {
+    "id": "k7",
+    "source": "どうろ",
+    "kind": "kanji",
+    "length": 0.57,
+    "bytes": 3980
+  },
+  {
+    "id": "k8",
+    "source": "こうつう",
+    "kind": "kanji",
+    "length": 0.71,
+    "bytes": 4844
+  },
+  {
+    "id": "k9",
+    "source": "運転",
+    "kind": "kanji",
+    "length": 0.59,
+    "bytes": 4124
+  },
+  {
+    "id": "k10",
+    "source": "転ぶ",
+    "kind": "kanji",
+    "length": 0.56,
+    "bytes": 3980
+  },
+  {
+    "id": "k11",
+    "source": "じょうしゃ",
+    "kind": "kanji",
+    "length": 0.68,
+    "bytes": 4700
+  },
+  {
+    "id": "k12",
+    "source": "降りる",
+    "kind": "kanji",
+    "length": 0.51,
+    "bytes": 3692
+  },
+  {
+    "id": "k13",
+    "source": "出発",
+    "kind": "kanji",
+    "length": 0.82,
+    "bytes": 5564
+  },
+  {
+    "id": "k14",
+    "source": "とうちゃく",
+    "kind": "kanji",
+    "length": 0.75,
+    "bytes": 5132
+  },
+  {
+    "id": "k15",
+    "source": "きゅうこう",
+    "kind": "kanji",
+    "length": 0.76,
+    "bytes": 5132
+  },
+  {
+    "id": "k16",
+    "source": "速度",
+    "kind": "kanji",
+    "length": 0.77,
+    "bytes": 5276
+  },
+  {
+    "id": "k17",
+    "source": "遅刻",
+    "kind": "kanji",
+    "length": 0.63,
+    "bytes": 4412
+  },
+  {
+    "id": "k18",
+    "source": "開店",
+    "kind": "kanji",
+    "length": 0.62,
+    "bytes": 4268
+  },
+  {
+    "id": "k19",
+    "source": "へいてん",
+    "kind": "kanji",
+    "length": 0.64,
+    "bytes": 4412
+  },
+  {
+    "id": "k20",
+    "source": "始まる",
+    "kind": "kanji",
+    "length": 0.71,
+    "bytes": 4844
+  },
+  {
+    "id": "k21",
+    "source": "終わり",
+    "kind": "kanji",
+    "length": 0.5,
+    "bytes": 3548
+  },
+  {
+    "id": "k22",
+    "source": "うんどう",
+    "kind": "kanji",
+    "length": 0.64,
+    "bytes": 4412
+  },
+  {
+    "id": "k23",
+    "source": "働く",
+    "kind": "kanji",
+    "length": 0.75,
+    "bytes": 5132
+  },
+  {
+    "id": "k24",
+    "source": "仕事",
+    "kind": "kanji",
+    "length": 0.7,
+    "bytes": 4844
+  },
+  {
+    "id": "k25",
+    "source": "ようじ",
+    "kind": "kanji",
+    "length": 0.55,
+    "bytes": 3980
+  },
+  {
+    "id": "k26",
+    "source": "ようい",
+    "kind": "kanji",
+    "length": 0.49,
+    "bytes": 3548
+  },
+  {
+    "id": "k27",
+    "source": "意味",
+    "kind": "kanji",
+    "length": 0.41,
+    "bytes": 3116
+  },
+  {
+    "id": "k28",
+    "source": "思う",
+    "kind": "kanji",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "k29",
+    "source": "考える",
+    "kind": "kanji",
+    "length": 0.76,
+    "bytes": 5132
+  },
+  {
+    "id": "k30",
+    "source": "知る",
+    "kind": "kanji",
+    "length": 0.52,
+    "bytes": 3692
+  },
+  {
+    "id": "k31",
+    "source": "きょうしつ",
+    "kind": "kanji",
+    "length": 0.7,
+    "bytes": 4844
+  },
+  {
+    "id": "k32",
+    "source": "れんしゅう",
+    "kind": "kanji",
+    "length": 0.65,
+    "bytes": 4556
+  },
+  {
+    "id": "k33",
+    "source": "べんきょう",
+    "kind": "kanji",
+    "length": 0.77,
+    "bytes": 5132
+  },
+  {
+    "id": "k34",
+    "source": "強い",
+    "kind": "kanji",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "k35",
+    "source": "試験",
+    "kind": "kanji",
+    "length": 0.57,
+    "bytes": 3980
+  },
+  {
+    "id": "k36",
+    "source": "けいけん",
+    "kind": "kanji",
+    "length": 0.67,
+    "bytes": 4556
+  },
+  {
+    "id": "k37",
+    "source": "質問",
+    "kind": "kanji",
+    "length": 0.69,
+    "bytes": 4700
+  },
+  {
+    "id": "k38",
+    "source": "答え",
+    "kind": "kanji",
+    "length": 0.65,
+    "bytes": 4412
+  },
+  {
+    "id": "k39",
+    "source": "ぶんぽう",
+    "kind": "kanji",
+    "length": 0.71,
+    "bytes": 4844
+  },
+  {
+    "id": "k40",
+    "source": "漢字",
+    "kind": "kanji",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "k41",
+    "source": "漢字",
+    "kind": "kanji",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "k42",
+    "source": "読む",
+    "kind": "kanji",
+    "length": 0.45,
+    "bytes": 3260
+  },
+  {
+    "id": "k43",
+    "source": "辞書",
+    "kind": "kanji",
+    "length": 0.61,
+    "bytes": 4268
+  },
+  {
+    "id": "k44",
+    "source": "新聞",
+    "kind": "kanji",
+    "length": 0.69,
+    "bytes": 4700
+  },
+  {
+    "id": "k45",
+    "source": "会話",
+    "kind": "kanji",
+    "length": 0.59,
+    "bytes": 4124
+  },
+  {
+    "id": "k46",
+    "source": "言葉",
+    "kind": "kanji",
+    "length": 0.66,
+    "bytes": 4556
+  },
+  {
+    "id": "k47",
+    "source": "りょうきん",
+    "kind": "kanji",
+    "length": 0.66,
+    "bytes": 4556
+  },
+  {
+    "id": "k48",
+    "source": "りょうり",
+    "kind": "kanji",
+    "length": 0.5,
+    "bytes": 3548
+  },
+  {
+    "id": "k49",
+    "source": "品物",
+    "kind": "kanji",
+    "length": 0.8,
+    "bytes": 5420
+  },
+  {
+    "id": "k50",
+    "source": "売る",
+    "kind": "kanji",
+    "length": 0.41,
+    "bytes": 2972
+  },
+  {
+    "id": "k51",
+    "source": "買い物",
+    "kind": "kanji",
+    "length": 0.72,
+    "bytes": 4988
+  },
+  {
+    "id": "k52",
+    "source": "安心",
+    "kind": "kanji",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "k53",
+    "source": "高い",
+    "kind": "kanji",
+    "length": 0.59,
+    "bytes": 4124
+  },
+  {
+    "id": "k54",
+    "source": "医者",
+    "kind": "kanji",
+    "length": 0.52,
+    "bytes": 3692
+  },
+  {
+    "id": "k55",
+    "source": "医者",
+    "kind": "kanji",
+    "length": 0.52,
+    "bytes": 3692
+  },
+  {
+    "id": "k56",
+    "source": "びょういん",
+    "kind": "kanji",
+    "length": 0.51,
+    "bytes": 3692
+  },
+  {
+    "id": "k57",
+    "source": "びょういん",
+    "kind": "kanji",
+    "length": 0.51,
+    "bytes": 3692
+  },
+  {
+    "id": "k58",
+    "source": "薬",
+    "kind": "kanji",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "k59",
+    "source": "体",
+    "kind": "kanji",
+    "length": 0.62,
+    "bytes": 4268
+  },
+  {
+    "id": "k60",
+    "source": "心配",
+    "kind": "kanji",
+    "length": 0.77,
+    "bytes": 5132
+  },
+  {
+    "id": "k61",
+    "source": "心配",
+    "kind": "kanji",
+    "length": 0.77,
+    "bytes": 5132
+  },
+  {
+    "id": "k62",
+    "source": "近所",
+    "kind": "kanji",
+    "length": 0.63,
+    "bytes": 4412
+  },
+  {
+    "id": "k63",
+    "source": "とおい",
+    "kind": "kanji",
+    "length": 0.48,
+    "bytes": 3548
+  },
+  {
+    "id": "k64",
+    "source": "じゅうしょ",
+    "kind": "kanji",
+    "length": 0.68,
+    "bytes": 4700
+  },
+  {
+    "id": "k65",
+    "source": "家族",
+    "kind": "kanji",
+    "length": 0.66,
+    "bytes": 4556
+  },
+  {
+    "id": "k66",
+    "source": "家族",
+    "kind": "kanji",
+    "length": 0.66,
+    "bytes": 4556
+  },
+  {
+    "id": "k67",
+    "source": "りょこう",
+    "kind": "kanji",
+    "length": 0.67,
+    "bytes": 4556
+  },
+  {
+    "id": "k68",
+    "source": "図書館",
+    "kind": "kanji",
+    "length": 0.73,
+    "bytes": 4988
+  },
+  {
+    "id": "k69",
+    "source": "地図",
+    "kind": "kanji",
+    "length": 0.51,
+    "bytes": 3692
+  },
+  {
+    "id": "k70",
+    "source": "地下",
+    "kind": "kanji",
+    "length": 0.61,
+    "bytes": 4268
+  },
+  {
+    "id": "k71",
+    "source": "場所",
+    "kind": "kanji",
+    "length": 0.57,
+    "bytes": 3980
+  },
+  {
+    "id": "k72",
+    "source": "場所",
+    "kind": "kanji",
+    "length": 0.57,
+    "bytes": 3980
+  },
+  {
+    "id": "k73",
+    "source": "えいが",
+    "kind": "kanji",
+    "length": 0.59,
+    "bytes": 4124
+  },
+  {
+    "id": "k74",
+    "source": "えいが",
+    "kind": "kanji",
+    "length": 0.59,
+    "bytes": 4124
+  },
+  {
+    "id": "k75",
+    "source": "写真",
+    "kind": "kanji",
+    "length": 0.65,
+    "bytes": 4412
+  },
+  {
+    "id": "k76",
+    "source": "写真",
+    "kind": "kanji",
+    "length": 0.65,
+    "bytes": 4412
+  },
+  {
+    "id": "k77",
+    "source": "天気",
+    "kind": "kanji",
+    "length": 0.58,
+    "bytes": 4124
+  },
+  {
+    "id": "k78",
+    "source": "晴れる",
+    "kind": "kanji",
+    "length": 0.54,
+    "bytes": 3836
+  },
+  {
+    "id": "k79",
+    "source": "たいふう",
+    "kind": "kanji",
+    "length": 0.65,
+    "bytes": 4556
+  },
+  {
+    "id": "l0",
+    "source": "店員：ご注文はお決まりですか。客：コーヒーとサンドイッチをお願いします。店員：コーヒーはホットですか、アイスですか。客：アイスでお願いします。",
+    "kind": "listening",
+    "length": 9.59,
+    "bytes": 58124
+  },
+  {
+    "id": "l1",
+    "source": "女：明日、何時に駅で会いましょうか。男：九時はどうですか。女：九時はちょっと早いです。十時なら大丈夫です。男：じゃ、十時にしましょう。",
+    "kind": "listening",
+    "length": 10.97,
+    "bytes": 66476
+  },
+  {
+    "id": "l2",
+    "source": "男：この資料は今日中に出さなければなりませんか。女：いいえ、明日の午前中までで大丈夫です。でも、できれば今日中にお願いします。",
+    "kind": "listening",
+    "length": 11.02,
+    "bytes": 66764
+  },
+  {
+    "id": "l3",
+    "source": "まもなく大宮、大宮です。川越方面にお越しのお客様は、こちらの駅でお乗り換えください。降りるときは、お忘れ物のないようにご注意ください。",
+    "kind": "listening",
+    "length": 13.44,
+    "bytes": 81164
+  }
+]
