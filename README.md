@@ -5,8 +5,8 @@ A responsive JLPT N4-level practice website with optional Firebase sync. A curat
 ## Start studying
 Open `index.html` directly or serve the folder with `python3 -m http.server 8000` and visit http://localhost:8000.
 
-- 48 grammar patterns, 120 vocabulary entries and 80 kanji.
-- Six reading and four listening exercises; Japanese audio plays from prerecorded MP3 files served with the website.
+- 100 grammar patterns, 400 vocabulary entries and 150 kanji (including foundational material).
+- Twelve reading and ten listening exercises; Japanese audio plays from prerecorded MP3 files served with the website.
 - Randomized quizzes and spaced flashcard reviews, with local progress, streak, and JSON backup/restore.
 - Responsive layouts, keyboard-accessible controls and dark mode.
 
@@ -20,7 +20,7 @@ Guest study progress is stored in localStorage; no account is required for guest
 
 ## Regenerating audio
 
-Install Python 3.12, Node.js, ffmpeg, and `python -m pip install pyopenjtalk-plus==0.4.1.post11`, then run `python scripts/generate-audio.py`. The 252 MP3 recordings and manifest are generated in `audio/`. Review pronunciation before changing the curated readings.
+Install Python 3.12, Node.js, ffmpeg, and `python -m pip install pyopenjtalk-plus==0.4.1.post11`, then run `python scripts/generate-audio.py`. The 660 MP3 recordings and manifest are generated in `audio/`. Run `python scripts/pack-audio.py` afterwards to bundle the 408 new recordings in static audio packs; the original 252 standalone MP3s remain unchanged. Packs contain complete recordings, not browser speech synthesis. When pack count changes, update the pack script tags in index.html. New clips are preloaded at page startup (larger first load, cached thereafter). Review pronunciation before changing the curated readings.
 
 ## Cloud progress sync
 
@@ -31,3 +31,11 @@ Google Authentication and Firestore use project `jlpt-n4-study-13249` (Spark/fre
 Progress changes are stored as unique events, locally queued before upload, and merged deterministically with cloud events. Concurrent quiz counts and daily activity accumulate; the latest card event wins (ordered by device timestamp, then event ID). A browser that is already open can continue studying without a connection and retry later; opening the site offline is not guaranteed. Local cached progress remains on the device, so avoid using a shared browser profile for private studying. Export is available in both modes; JSON replacement is guest-only.
 
 Run `node test.cjs && node sync-test.cjs` for local regression and sync reducer tests. For deployment, ensure `ccachero.github.io` is an authorized Firebase Authentication domain and publish the rules in the Firebase console. Verify sign-in and progress across two devices after the Pages deployment.
+
+## Curriculum maintenance
+
+Append entries to the end of each curriculum array; IDs are permanent and must not be reordered. Existing clips are reused when the source and bytes match; new clips are generated with the same Open JTalk workflow. Before publishing the expanded library, deploy the revised Firestore rules so large legacy imports remain supported.
+
+## Firebase browser key alert
+
+The public Firebase browser configuration uses a Firebase-provisioned API key; see https://firebase.google.com/docs/projects/api-keys. Verify in Google Cloud Credentials that this key is restricted to only the Firebase APIs the project uses, not unrelated APIs such as Generative Language. Firestore data access is enforced by owner-only rules; no service-account key is committed. Google Cloud Credentials access must be checked by the project owner if unavailable. Do not dismiss a scanner alert until restrictions are verified.

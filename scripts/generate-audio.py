@@ -61,7 +61,15 @@ def build(entry):
     return {'id':entry['id'],'source':text,'kind':entry['kind'],'length':round(len(samples)/sr,2),'bytes':out.stat().st_size}
 
 manifest=[]
+old={}
+if (OUT/'manifest.json').exists():
+    old={x['id']:x for x in json.loads((OUT/'manifest.json').read_text())}
 for i,entry in enumerate(entries,1):
-    manifest.append(build(entry))
+    clip=OUT/(entry['id']+'.mp3')
+    prior=old.get(entry['id'])
+    if prior and clip.exists() and clip.stat().st_size==prior['bytes'] and prior['source']==sentence(entry):
+        manifest.append(prior)
+    else:
+        manifest.append(build(entry))
     if i%25==0 or i==len(entries): print(f'{i}/{len(entries)} clips',flush=True)
 (OUT/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
