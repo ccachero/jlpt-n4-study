@@ -51,10 +51,10 @@ let activeAudio=null,activeClip=null;
 function audioStatus(message,error=false){let el=$('#audio-status');if(!el)return;el.textContent=message;el.hidden=!message;el.classList.toggle('audio-error',error)}
 function stopAudio(){let player=activeAudio;activeAudio=null;activeClip=null;if(player){player.pause();player.removeAttribute('src');player.load()}audioStatus('')}
 function playAudio(id){
-  if(!/^(?:[gvk]\d+|l[0-3])$/.test(id)){audioStatus('Audio unavailable for this item.',true);return}
+  if(!/^(?:[gvk]\d+|l\d+)$/.test(id)){audioStatus('Audio unavailable for this item.',true);return}
   if(activeAudio&&activeClip===id){stopAudio();return}
   stopAudio();
-  const player=new Audio('audio/'+id+'.mp3');activeAudio=player;activeClip=id;player.preload='auto';
+  const player=new Audio(window.N4AudioClips?.[id]||'audio/'+id+'.mp3');activeAudio=player;activeClip=id;player.preload='auto';
   audioStatus('Loading Japanese audio…');
   const fail=()=>{if(activeAudio!==player)return;stopAudio();audioStatus('Audio could not play. Check your connection and media volume, then tap Listen again.',true)};
   player.addEventListener('playing',()=>{if(activeAudio===player)audioStatus('Playing Japanese audio — tap Listen again to stop.')});

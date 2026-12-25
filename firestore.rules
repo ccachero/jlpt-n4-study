@@ -10,9 +10,9 @@ service cloud.firestore {
         return e.keys().hasOnly(['v', 'at', 'legacy', 'cards', 'days', 'attempts', 'correct', 'passages'])
           && e.keys().hasAll(['v', 'at', 'legacy', 'cards', 'days', 'attempts', 'correct', 'passages'])
           && e.v == 1 && e.at is int && e.at >= 0 && e.legacy is bool
-          && e.cards is map && e.cards.size() <= 248
+          && e.cards is map && e.cards.size() <= 2000
           && e.days is map && e.days.size() <= 3660
-          && e.passages is map && e.passages.size() <= 10
+          && e.passages is map && e.passages.size() <= 100
           && e.attempts is int && e.attempts >= 0
           && e.correct is int && e.correct >= 0 && e.correct <= e.attempts;
       }
