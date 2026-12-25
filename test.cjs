@@ -10,7 +10,7 @@ class MockAudio {
  load(){}
 }
 const memory=new Map();const sandbox={console,Audio:MockAudio,document:{querySelector:dom,documentElement:{dataset:{}},addEventListener(){}},window:{addEventListener(){},scrollTo(){}},location:{hash:''},history:{pushState(_a,_b,hash){sandbox.location.hash=hash}},localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},alert(){},confirm(){return true}};
-vm.createContext(sandbox);for(const f of fs.readdirSync(path.join(__dirname,"audio")).filter(f=>/^pack-.*\.js$/.test(f)))vm.runInContext(fs.readFileSync(path.join(__dirname,"audio",f),"utf8"),sandbox);for(const f of ['data.js','adaptive.js','app.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),sandbox,{filename:f});
+vm.createContext(sandbox);for(const f of fs.readdirSync(path.join(__dirname,"audio")).filter(f=>/^pack-.*\.js$/.test(f)))vm.runInContext(fs.readFileSync(path.join(__dirname,"audio",f),"utf8"),sandbox);for(const f of ['data.js','adaptive.js','exam.js','exam-ui.js','app.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),sandbox,{filename:f});
 const run=s=>vm.runInContext(s,sandbox);assert.match(dom('#main').innerHTML,/Make Japanese a habit/);assert.equal(run('grammar.length'),100);assert.equal(run('vocab.length'),400);assert.equal(run('kanji.length'),150);assert.equal(run('new Set(all.map(c=>c.id)).size'),650);
 assert.equal(run('all.filter(due).length'),650);run('rate(all[0],true)');assert.equal(run('due(all[0])'),false);assert.equal(run('seen(all[0])'),true);run('rate(all[0],false)');assert.equal(run('state.cards[all[0].id].step'),0);assert.equal(run('streak()'),1);assert(memory.has('nihongo-n4-v1'));
 assert.equal(run('["mixed","grammar","vocab","kanji"].every(k=>bank(k).every(q=>q.options.length===4&&new Set(q.options).size===4&&q.options.includes(q.answer)))'),true);
@@ -43,3 +43,12 @@ sandbox.window.N4Study.account(false);assert.equal(run('all.filter(seen).length'
 run('load("progress")');assert.match(dom('#main').innerHTML,/sync-panel/);
 assert.match(dom('#sync-panel').innerHTML,/Sign in with Google/);
 console.log('PASS: account/guest separation, account change capture and cloud sync panel.');
+
+// Exercise the real exam UI and record a completed mock only once.
+run('load("exam")');assert.match(dom('#main').innerHTML,/Timed mock exams/);
+run('examAction("exam-new-quick");examAction("exam-start")');assert.match(dom('#main').innerHTML,/Remaining time/);
+run('examAction("exam-answer-0")');assert.equal(run('Object.keys(mockExam.answers[0]).length'),1);
+const beforeExam=run('state.attempts');
+run('examAction("exam-submit");examAction("exam-start");examAction("exam-submit");examAction("exam-start");examAction("exam-submit")');
+assert.match(dom('#main').innerHTML,/Mock exam results/);assert.equal(run('state.attempts'),beforeExam+25);run('render();recordMock()');assert.equal(run('state.attempts'),beforeExam+25);
+console.log('PASS: exam UI transitions and exactly-once score recording.');

@@ -43,3 +43,7 @@ The public Firebase browser configuration uses a Firebase-provisioned API key; s
 ## Adaptive study
 
 Daily plans prioritize due weak cards and reserve up to five slots for new items when reviews are due. Quiz and flashcard responses update per-card correct/incorrect counts, review due dates and the mistake notebook. This is a transparent interval scheduler (not FSRS); original card IDs and due dates are retained. Synced answer-count deltas add across devices; conflicting schedules use the latest event. A manual unmark resets that card's study record.
+
+## v1.3 — Timed mock exams
+
+Quick (20-minute) and full-timing (115-minute) practice mocks use original questions. Full-timing section limits are 25/55/35 minutes, consistent with https://www.jlpt.jp/e/guideline/testsections.html, but question counts, question types, listening controls and scoring are not official. Answers remain hidden until the end; section deadlines use wall-clock time (including background tabs), skipped questions count as incorrect, and completed attempts feed existing quiz accuracy and adaptive review. The in-progress mock is held in memory and is lost on reload or account switch. No new database collections or permissions.
