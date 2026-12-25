@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const ad=require('./adaptive.js'),core=require('./sync-core.js');
+const cards=[{id:'g0'},{id:'v0'},{id:'k0'},...Array.from({length:25},(_,i)=>({id:'v'+(i+1)}))],now=1e8;
+const records={g0:{step:0,due:now-8,right:0,wrong:3},v0:{step:3,due:now-1,right:4,wrong:0},k0:{step:4,due:now+1000,right:6,wrong:0}};
+const deck=ad.build(cards,records,now,20);
+assert.equal(deck[0].id,'g0');assert.equal(deck[1].id,'v0');assert(!deck.some(c=>c.id==='k0'));assert.equal(deck.length,20);assert.equal(new Set(deck.map(c=>c.id)).size,20);
+assert.deepEqual(ad.build(cards,records,now,20,'mistakes').map(c=>c.id),['g0']);
+const bad=ad.schedule(records.g0,false,now),good=ad.schedule(records.g0,true,now);
+assert.equal(bad.step,0);assert.equal(bad.wrong,4);assert.equal(bad.due,now+600000);assert.equal(good.right,1);assert.equal(good.step,1);assert(good.due>bad.due);
+const old={...core.blank(),cards:records};
+const e1=core.diff(old,{...old,cards:{...records,g0:bad}},now),e2=core.diff(old,{...old,cards:{...records,g0:good}},now+1);
+const merged=core.reduce([['initial',core.legacy(old)],['wrong',e1],['right',e2],['right',e2]]);
+assert.equal(merged.cards.g0.wrong,4);assert.equal(merged.cards.g0.right,1);assert.equal(merged.cards.g0.step,1);
+assert.deepEqual(core.clean({cards:{v0:{step:2,due:123}}}).cards.v0,{step:2,due:123});
+assert.equal(ad.summary(cards,records,now).weak,1);
+console.log('PASS: adaptive ordering, due dates, concurrent answer counts, retry deduplication, and old progress compatibility.');

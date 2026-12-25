@@ -39,3 +39,7 @@ Append entries to the end of each curriculum array; IDs are permanent and must n
 ## Firebase browser key alert
 
 The public Firebase browser configuration uses a Firebase-provisioned API key; see https://firebase.google.com/docs/projects/api-keys. Verify in Google Cloud Credentials that this key is restricted to only the Firebase APIs the project uses, not unrelated APIs such as Generative Language. Firestore data access is enforced by owner-only rules; no service-account key is committed. Google Cloud Credentials access must be checked by the project owner if unavailable. Do not dismiss a scanner alert until restrictions are verified.
+
+## Adaptive study
+
+Daily plans prioritize due weak cards and reserve up to five slots for new items when reviews are due. Quiz and flashcard responses update per-card correct/incorrect counts, review due dates and the mistake notebook. This is a transparent interval scheduler (not FSRS); original card IDs and due dates are retained. Synced answer-count deltas add across devices; conflicting schedules use the latest event. A manual unmark resets that card's study record.
