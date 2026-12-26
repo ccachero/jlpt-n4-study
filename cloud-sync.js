@@ -8,7 +8,10 @@ const config={
  messagingSenderId:'324398510749',
  appId:'1:324398510749:web:fc2f5d12e794304417da74'
 }; // Firebase web configuration is public; Firestore rules enforce access.
-let auth,db,api,ctx=null,ready=false,busy=true,message='Checking cloud sync…';
+let auth,db,api,ctx=null,ready=false,busy=true,initializing=false,signingOut=false,message='Checking cloud sync…';
+const accountKey=root+'last-account';
+function remember(user){try{if(user)localStorage.setItem(accountKey,JSON.stringify({uid:user.uid,email:user.email||user.displayName||'Google account'}));else localStorage.removeItem(accountKey)}catch{}}
+function remembered(){try{const u=JSON.parse(localStorage.getItem(accountKey)||'null');return u&&typeof u.uid==='string'&&u.uid.length>0&&typeof u.email==='string'?u:null}catch{return null}}
 let device;
 try{
  device=localStorage.getItem(root+'device');
@@ -34,11 +37,11 @@ function status(){
  const c=ctx;
  let text=message;
  if(c){
-  text=c.error?'Sync needs attention: '+c.error:c.pending.size?c.pending.size+' change(s) waiting to sync.':!navigator.onLine?'Offline — progress will sync when connected.':!c.connected?'Checking the cloud…':'All study progress synced.';
+  text=!c.verified?'Cached account — reconnect to verify and sync'+(c.pending.size?' '+c.pending.size+' pending change(s).':'.'):c.error?'Sync needs attention: '+c.error:c.pending.size?c.pending.size+' change(s) waiting to sync.':!navigator.onLine?'Offline — progress will sync when connected.':!c.connected?'Checking the cloud…':'All study progress synced.';
   if(c.cacheError)text+=' Browser storage is unavailable or full; keep this tab open until changes sync.';
  }
  bridge.status({signedIn:!!c,email:c?.email,ready,busy,status:text,
-  canImport:!!(c&&c.connected&&device&&!c.events.has('legacy-'+device)&&core.hasProgress(core.clean(bridge.guest())))});
+  canImport:!!(c&&c.verified&&c.connected&&device&&!c.events.has('legacy-'+device)&&core.hasProgress(core.clean(bridge.guest())))});
 }
 function projection(c){return core.reduce(c.events)}
 function refresh(c){if(ctx!==c)return;c.previous=projection(c);bridge.update(c.previous);status()}
@@ -54,7 +57,7 @@ function capture(c,next){
  add(c,crypto.randomUUID(),e);
 }
 function flush(c){
- if(ctx!==c||!navigator.onLine)return;
+ if(ctx!==c||!c.verified||!api||auth?.currentUser?.uid!==c.uid||!navigator.onLine)return;
  for(const id of c.pending){
   if(c.inflight.has(id))continue;
   c.inflight.add(id);
@@ -66,16 +69,24 @@ function flush(c){
   }).finally(()=>c.inflight.delete(id));
  }
 }
+function cachedAccount(){
+ if(ctx)return;const user=remembered();if(!user)return;
+ const c={uid:user.uid,email:user.email,events:new Map(),pending:new Set(),confirmed:new Set(),inflight:new Set(),verified:false,connected:false,error:'',cacheError:false};
+ ctx=c;readCache(c);c.previous=projection(c);bridge.account(true,c.previous,next=>capture(c,next));busy=false;status();
+}
 function activate(user){
- if(ctx&&ctx.uid===user?.uid){busy=false;status();return}
+ if(!user&&!navigator.onLine&&ctx&&!ctx.verified&&!signingOut){busy=false;status();return}
+ remember(user);
+ if(ctx&&ctx.uid===user?.uid){busy=false;if(!ctx.verified){ctx.verified=true;subscribe(ctx);flush(ctx)}status();return}
  const previous=ctx;ctx?.unsubscribe?.();ctx=null;busy=false;
  if(!user){if(previous)bridge.account(false);message='Cloud sync is optional. Sign in to study across devices.';status();return}
- const c={uid:user.uid,email:user.email||user.displayName,events:new Map(),pending:new Set(),confirmed:new Set(),inflight:new Set(),connected:false,error:'',cacheError:false};
+ const c={uid:user.uid,email:user.email||user.displayName,events:new Map(),pending:new Set(),confirmed:new Set(),inflight:new Set(),verified:true,connected:false,error:'',cacheError:false};
  ctx=c;readCache(c);c.previous=projection(c);
  bridge.account(true,c.previous,next=>capture(c,next));status();
  subscribe(c);flush(c);
 }
 function subscribe(c){
+ if(!c.verified||!api||auth?.currentUser?.uid!==c.uid)return;
  c.unsubscribe?.();
  c.unsubscribe=api.onSnapshot(api.collection(db,'users',c.uid,'events'),{includeMetadataChanges:true},snapshot=>{
   if(ctx!==c)return;
@@ -105,10 +116,10 @@ document.addEventListener('click',async e=>{
   busy=true;message='Opening Google sign-in…';status();
   try{await api.signInWithPopup(auth,new api.GoogleAuthProvider())}
   catch(err){message=errorMessage(err)}finally{busy=false;status()}
- }else if(id==='sync-signout'&&ctx&&!busy){
+ }else if(id==='sync-signout'&&ctx&&!busy&&ready&&api){
   if(ctx.pending.size&&!confirm('Some changes are not synced yet. They will remain on this browser and retry when you sign into this account again. Sign out?'))return;
-  busy=true;status();try{await api.signOut(auth)}catch{ctx.error='Could not sign out. Please retry.'}finally{busy=false;status()}
- }else if(id==='sync-retry'&&ctx){ctx.error='';if(ctx.listenerFailed){ctx.listenerFailed=false;subscribe(ctx)}flush(ctx);status()}
+  busy=true;signingOut=true;status();try{await api.signOut(auth);activate(null)}catch{if(ctx)ctx.error='Could not sign out. Please retry.'}finally{signingOut=false;busy=false;status()}
+ }else if(id==='sync-retry'&&ctx){if(!ready){if(navigator.onLine)init();return}ctx.error='';if(ctx.listenerFailed){ctx.listenerFailed=false;subscribe(ctx)}flush(ctx);status()}
  else if(id==='sync-import'&&ctx?.connected&&device){
   const c=ctx,id='legacy-'+device;
   if(c.events.has(id))return;
@@ -116,18 +127,22 @@ document.addEventListener('click',async e=>{
   add(c,id,core.legacy(bridge.guest()));refresh(c);
  }
 });
-window.addEventListener('online',()=>{if(ctx){flush(ctx);status()}});
+window.addEventListener('online',()=>{if(!ready){init();return}if(ctx&&!ctx.verified){activate(auth.currentUser);return}if(ctx){if(ctx.listenerFailed){ctx.listenerFailed=false;subscribe(ctx)}flush(ctx);status()}});
 window.addEventListener('offline',status);
 window.addEventListener('storage',e=>{
+ if(e.key===accountKey&&ctx&&!ctx.verified&&remembered()?.uid!==ctx.uid){ctx=null;bridge.account(false);status();return}
  if(ctx&&e.key?.startsWith(prefix(ctx.uid))){readCache(ctx);refresh(ctx);flush(ctx)}
 });
 async function init(){
+ if(initializing||ready)return;
+ if(!navigator.onLine){cachedAccount();busy=false;message='Offline — guest study is available. Connect to sign in.';status();return}
+ initializing=true;
  try{
   const [app,authApi,firestore]=await Promise.all([import(sdk+'firebase-app.js'),import(sdk+'firebase-auth.js'),import(sdk+'firebase-firestore.js')]);
   api={...authApi,...firestore};
   const instance=app.initializeApp(config);auth=api.getAuth(instance);db=api.getFirestore(instance);
   await api.setPersistence(auth,api.browserLocalPersistence);
-  ready=true;api.onAuthStateChanged(auth,activate,()=>{busy=false;message='Cloud sign-in is unavailable. Guest study is still available.';status()});
- }catch{busy=false;ready=false;message='Cloud sync unavailable. Guest progress still works; reload when online.';status()}
+  ready=true;api.onAuthStateChanged(auth,activate,()=>{busy=false;cachedAccount();message='Cloud sign-in is unavailable. Guest study is still available.';status()});
+ }catch{busy=false;ready=false;cachedAccount();message='Cloud sync unavailable. Guest study still works; reconnect to retry.';status()}finally{initializing=false}
 }
 if(bridge&&core)init();
