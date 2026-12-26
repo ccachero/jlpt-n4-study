@@ -2,7 +2,7 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const elements=new Map();const dom=s=>{if(!elements.has(s))elements.set(s,{innerHTML:'',dataset:{},value:'',insertAdjacentHTML(){},classList:{toggle(){}}});return elements.get(s)};
 let played=[],lastPlayer=null;
 class MockAudio {
- constructor(src){this.src=src;this.events={};lastPlayer=this}
+ constructor(src){this.src=src;this.events={};this.playbackRate=1;this.preservesPitch=false;lastPlayer=this}
  addEventListener(type,cb){this.events[type]=cb}
  play(){played.push(this.src);this.events.playing?.();return Promise.resolve()}
  pause(){this.paused=true}
@@ -16,7 +16,7 @@ assert.equal(run('all.filter(due).length'),650);run('rate(all[0],true)');assert.
 assert.equal(run('["mixed","grammar","vocab","kanji"].every(k=>bank(k).every(q=>q.options.length===4&&new Set(q.options).size===4&&q.options.includes(q.answer)))'),true);
 run('load("grammar");filters.grammar="ながら";listItems()');assert.match(dom('#results').innerHTML,/2 items/);run('load("vocab");category="交通";listItems()');assert.match(dom('#results').innerHTML,/60 items/);run('beginReview("all")');assert.equal(run('session.deck.length'),20);run('session.flip=true;render()');assert.match(dom('#main').innerHTML,/Know it/);
 run('load("quiz");beginQuiz("mixed")');assert.equal(run('session.deck.length'),10);assert.equal(run('reading.concat(listening).every(p=>p.a.length===4&&new Set(p.a).size===4)'),true);
-run('playAudio("v0")');assert.equal(played.at(-1),'audio/v0.mp3');assert.match(dom('#audio-status').textContent,/Playing Japanese/);
+run('playAudio("v0")');assert.equal(played.at(-1),'audio/v0.mp3');assert.equal(lastPlayer.playbackRate,0.75);assert.equal(lastPlayer.preservesPitch,true);assert.match(dom('#audio-status').textContent,/Playing Japanese/);
 run('playAudio("v0")');assert.equal(lastPlayer.paused,true);assert.equal(dom('#audio-status').hidden,true);
 run('playAudio("l0")');assert.equal(played.at(-1),'audio/l0.mp3');lastPlayer.events.error();assert.match(dom('#audio-status').textContent,/could not play/);
 assert.equal(run('activeAudio'),null);
@@ -25,7 +25,7 @@ assert.equal(audioManifest.length,660);
 assert.equal(new Set(audioManifest.map(a=>a.id)).size,660);
 const packed=sandbox.window.N4AudioClips;assert.equal(Object.keys(packed).length,408);
 assert.equal(audioManifest.every(a=>a.bytes>500&&a.length>0&&(packed[a.id]?Buffer.from(packed[a.id].split(',')[1],'base64').length:fs.statSync(path.join(__dirname,'audio',a.id+'.mp3')).size)===a.bytes),true);
-run('playAudio("v399")');assert.match(played.at(-1),/^data:audio\/mpeg;base64,/);run('stopAudio()');
+run('playAudio("v399")');assert.match(played.at(-1),/^data:audio\/mpeg;base64,/);assert.equal(lastPlayer.playbackRate,0.75);run('setAudioSpeed(0.5)');assert.equal(lastPlayer.playbackRate,0.5);assert.equal(memory.get('nihongo-n4-audio-speed'),'0.5');assert.equal(run('readAudioSpeed()'),0.5);assert.equal(run('setAudioSpeed(2)'),false);run('stopAudio()');
 const crypto=require('node:crypto');for(const [name,n,hash] of [
  ['grammar',48,'ec80b2a0ef1e9ae39d5f173a5fa05e2a1fb4630aa902c6e91ea7a5176a509865'],
  ['vocab',120,'fe9aaa5cd186398f392978ce8dc1f440813c952c5d35125cd9f8b1786437900e'],
@@ -59,5 +59,11 @@ const beforeComp=run('state.attempts');
 run('comprehension.questions.forEach((q,i)=>Comp.answer(comprehension,i,q.answer));compAction("comp-submit")');
 assert.equal(run('state.attempts'),beforeComp+3);assert.equal(run('state.passages.ar0'),true);assert.match(dom('#main').innerHTML,/Lesson mastered/);
 run('compAction("comp-submit")');assert.equal(run('state.attempts'),beforeComp+3);
-run('compAction("comp-open-al0");compAction("comp-mode-challenge");compAction("comp-play")');assert.equal(run('comprehension.plays'),1);assert.equal(run('Comp.canPlay(comprehension)'),false);assert.equal(played.at(-1),'audio/l0.mp3');
+run('compAction("comp-open-al0");compAction("comp-mode-challenge");compAction("comp-play")');assert.equal(run('comprehension.plays'),1);assert.equal(run('Comp.canPlay(comprehension)'),false);assert.equal(played.at(-1),'audio/l0.mp3');assert.equal(lastPlayer.playbackRate,1);
+run('setAudioSpeed(1.25)');assert.equal(lastPlayer.playbackRate,1);
+run('stopAudio();compAction("comp-open-al1");compAction("comp-play")');assert.equal(lastPlayer.playbackRate,1.25);
+run('compSpeed(0.75)');assert.equal(lastPlayer.playbackRate,0.75);assert.equal(dom('#global-speed').value,'0.75');
+run('load("exam");clearExam();examAction("exam-new-quick");examAction("exam-start");examAction("exam-submit");examAction("exam-start");examAction("exam-submit");examAction("exam-start");examAction("exam-audio")');
+assert.equal(lastPlayer.playbackRate,1);run('setAudioSpeed(0.5)');assert.equal(lastPlayer.playbackRate,1);run('stopAudio();clearExam()');
+console.log('PASS: global preference, pitch preservation, live playback speed, exam and challenge locks, packed audio.');
 console.log('PASS: comprehension UI, challenge replay, completion and exactly-once score recording.');

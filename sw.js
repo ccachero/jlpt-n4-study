@@ -1,9 +1,9 @@
 /* Scoped, versioned static cache. Never cache Firebase requests or account data. */
 'use strict';
-const PREFIX='nihongo-n4-study:', SHELL=PREFIX+'shell-1.5.0', AUDIO=PREFIX+'audio-v1';
+const PREFIX='nihongo-n4-study:', SHELL=PREFIX+'shell-1.5.1', AUDIO=PREFIX+'audio-v1';
 const SCOPE=self.registration.scope;
 const url=p=>new URL(p,SCOPE).href;
-const syncVersion='?v=1.5.0';
+const syncVersion='?v=1.5.1';
 const PACKS=Array.from({length:35},(_,i)=>'audio/pack-'+String(i+1).padStart(2,'0')+'.js');
 const CORE=['index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable.png','icons/apple-touch-icon.png',
  ...['style.css','data.js','adaptive.js','exam.js','exam-ui.js','comprehension.js','comprehension-ui.js','app.js','sync-core.js','cloud-sync.js','pwa.js'].map(f=>f+syncVersion),...PACKS].map(url);

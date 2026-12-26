@@ -42,7 +42,7 @@ const extras=[
  [q('会議には何人来ますか。','十人',['十二人','二人','八人'],'Ten people attend, even though more copies are requested.'),q('資料をいつ印刷してほしいですか。','今日',['明日','来週','会議の後'],'今日印刷してくれませんか is a request to print today.')]
 ];
 function lessons(listening){return readings.map((r,i)=>({...r,id:'ar'+i,kind:'reading'})).concat(listening.slice(0,extras.length).map((r,i)=>({id:'al'+i,kind:'listening',title:r.title,type:'Details and intention',body:r.body,audio:'l'+i,questions:[q(r.q,r.a[0],r.a.slice(1),r.ex),...extras[i]]})))}
-function session(lesson,mode,shuffle){return {lesson,mode,questions:lesson.questions.map(q=>({...q,options:shuffle(q.options)})),answers:{},plays:0,speed:1,done:false,recorded:false,started:Date.now()}}
+function session(lesson,mode,shuffle){return {lesson,mode,questions:lesson.questions.map(q=>({...q,options:shuffle(q.options)})),answers:{},plays:0,done:false,recorded:false,started:Date.now()}}
 function answer(s,index,choice){if(s.done||!s.questions[index]?.options.includes(choice))return false;s.answers[index]=choice;return true}
 function score(s){return {total:s.questions.length,correct:s.questions.filter((q,i)=>s.answers[i]===q.answer).length,unanswered:s.questions.filter((_,i)=>s.answers[i]===undefined).length}}
 function canPlay(s){return s.lesson.kind==='listening'&&(s.done||s.mode!=='challenge'||s.plays===0)}

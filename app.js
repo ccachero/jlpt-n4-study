@@ -47,17 +47,35 @@ function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(
 let page='home', filters={grammar:'',vocab:'',kanji:''},category='All',onlyNew=false,session=null,passage=null;
 document.documentElement.dataset.theme=state.theme;$('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;save()};
 // Audio is prerecorded and same-origin; no device speech voices required.
-let activeAudio=null,activeClip=null;
+const AUDIO_SPEED_KEY='nihongo-n4-audio-speed', AUDIO_SPEEDS=[0.5,0.75,1,1.25];
+function readAudioSpeed(){try{const v=Number(localStorage.getItem(AUDIO_SPEED_KEY));return AUDIO_SPEEDS.includes(v)?v:0.75}catch{return 0.75}}
+let audioSpeed=readAudioSpeed(),activeAudio=null,activeClip=null,activeAudioLocked=false;
+function applyAudioRate(player,v){
+ // Preserve pronunciation pitch where the media element supports pitch correction.
+ for(const prop of ['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(prop in player)try{player[prop]=true}catch{}
+ try{player.defaultPlaybackRate=v;player.playbackRate=v}catch{}
+ return player.playbackRate;
+}
+function refreshAudioSpeedControls(){const global=$('#global-speed');if(global)global.value=String(audioSpeed);const local=$('#comp-speed');if(local&&!local.disabled)local.value=String(audioSpeed)}
+function setAudioSpeed(v){
+ if(!AUDIO_SPEEDS.includes(v))return false;
+ audioSpeed=v;try{localStorage.setItem(AUDIO_SPEED_KEY,String(v))}catch{}
+ refreshAudioSpeedControls();
+ if(activeAudio&&!activeAudioLocked){applyAudioRate(activeAudio,v);audioStatus('Playing Japanese audio at '+activeAudio.playbackRate+'× — tap Listen again to stop.')}
+ return true;
+}
+refreshAudioSpeedControls();
+window.addEventListener('storage',e=>{if(e.key===AUDIO_SPEED_KEY){audioSpeed=readAudioSpeed();refreshAudioSpeedControls();if(activeAudio&&!activeAudioLocked)applyAudioRate(activeAudio,audioSpeed)}});
 function audioStatus(message,error=false){let el=$('#audio-status');if(!el)return;el.textContent=message;el.hidden=!message;el.classList.toggle('audio-error',error)}
-function stopAudio(){let player=activeAudio;activeAudio=null;activeClip=null;if(player){player.pause();player.removeAttribute('src');player.load()}audioStatus('')}
-function playAudio(id,onFailure,speed=1,onEnd){
+function stopAudio(){let player=activeAudio;activeAudio=null;activeClip=null;activeAudioLocked=false;if(player){player.pause();player.removeAttribute('src');player.load()}audioStatus('')}
+function playAudio(id,onFailure,speed,onEnd){
   if(!/^(?:[gvk]\d+|l\d+)$/.test(id)){audioStatus('Audio unavailable for this item.',true);return}
   if(activeAudio&&activeClip===id){stopAudio();return}
   stopAudio();
-  const player=new Audio(window.N4AudioClips?.[id]||'audio/'+id+'.mp3');activeAudio=player;activeClip=id;player.preload='auto';player.playbackRate=speed;
+  const player=new Audio(window.N4AudioClips?.[id]||'audio/'+id+'.mp3');activeAudio=player;activeClip=id;player.preload='auto';activeAudioLocked=speed!==undefined;applyAudioRate(player,activeAudioLocked?speed:audioSpeed);
   audioStatus('Loading Japanese audio…');
   const fail=()=>{if(activeAudio!==player)return;stopAudio();audioStatus('Audio could not play. Check your connection and media volume, then tap Listen again.',true);onFailure?.()};
-  player.addEventListener('playing',()=>{if(activeAudio===player)audioStatus('Playing Japanese audio — tap Listen again to stop.')});
+  player.addEventListener('playing',()=>{if(activeAudio===player)audioStatus('Playing Japanese audio at '+player.playbackRate+'× — tap Listen again to stop.')});
   player.addEventListener('ended',()=>{if(activeAudio===player){stopAudio();onEnd?.()}});
   player.addEventListener('error',fail);
   // Keep play() inside the direct click handler for iOS media permissions.
@@ -100,5 +118,5 @@ function progressView(){return head('Your progress',accountMode?'Your study hist
 function render(){nav();if(page==='home')main.innerHTML=home();else if(cards[page]){main.innerHTML=listView(page);listItems()}else if(page==='reading'||page==='listening')main.innerHTML=passageView(page);else if(page==='review')main.innerHTML=reviewView();else if(page==='quiz')main.innerHTML=quizView();else if(page==='exam')main.innerHTML=examView();else if(page==='comprehension')main.innerHTML=compView();else if(page==='progress')main.innerHTML=progressView();else if(page==='mistakes')main.innerHTML=mistakesView();else{page='home';render();return}if(page==='progress')syncPanel();if(!storageOK)main.insertAdjacentHTML('beforeend','<p class="notice" role="status">Browser storage is unavailable; progress may not persist.</p>')}
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.go){navigate(b.dataset.go);return}let a=b.dataset.action;if(!a)return;if(examAction(a)||compAction(a))return;if(a==='home'){navigate('home');return}if(a==='mistakes'){navigate('mistakes');return}if(a==='daily'){beginReview('all');return}if(a.startsWith('study-')){beginReview(a.slice(6));return}if(a.startsWith('say-')){playAudio(a.slice(4));return}if(a.startsWith('mark-')){mark(byId[a.slice(5)]);listItems();return}if(a==='review-menu'){stopAudio();session=null;render();return}if(a==='flip'){session.flip=true;render();return}if(a==='again'||a==='know'){stopAudio();rate(session.deck[session.index],a==='know');if(a==='know')session.known++;session.index++;session.flip=false;render();return}if(a==='passage-back'){stopAudio();passage=null;render();return}if(a==='passage-speak'){playAudio('l'+passage.index);return}if(a.startsWith('passage-')){stopAudio();let i=Number(a.slice(8)),p=(page==='reading'?reading:listening)[i];passage={index:i,options:shuffle(p.a),answer:null};render();return}if(a.startsWith('pa-')&&passage.answer===null){let p=(page==='reading'?reading:listening)[passage.index];passage.answer=passage.options[Number(a.slice(3))];state.attempts++;if(passage.answer===p.a[0]){state.correct++;state.passages[(page==='reading'?'r':'l')+passage.index]=true}activity();render();return}if(a==='quiz-menu'){session=null;render();return}if(a.startsWith('quiz-')){beginQuiz(a.slice(5));return}if(a.startsWith('qa-')&&session.answer===null){let q=session.deck[session.index];session.answer=q.options[Number(a.slice(3))];state.attempts++;if(session.answer===q.answer){session.score++;state.correct++}if(q.id&&byId[q.id])rate(byId[q.id],session.answer===q.answer,true,false);activity();render();return}if(a==='next'){session.index++;session.answer=null;render();return}if(a==='export'){let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nihongo-n4-progress.json';a.click();URL.revokeObjectURL(url)}});
 document.addEventListener('input',e=>{if(e.target.id==='search'){filters[page]=e.target.value;listItems()}});
-document.addEventListener('change',async e=>{if(e.target.id==='comp-speed'){compSpeed(Number(e.target.value));return;}if(e.target.id==='category'){category=e.target.value;listItems()}if(e.target.id==='newOnly'){onlyNew=e.target.checked;listItems()}if(e.target.id==='import'){if(accountMode)return;let file=e.target.files[0];if(!file)return;try{let s=JSON.parse(await file.text());if(!s||typeof s.cards!=='object'||typeof s.days!=='object'||typeof s.passages!=='object'||!s.cards||!s.days||!s.passages||!Number.isInteger(s.attempts)||!Number.isInteger(s.correct)||s.correct<0||s.attempts<s.correct||!Object.values(s.cards).every(c=>c&&Number.isFinite(c.due)&&Number.isInteger(c.step)&&c.step>=0&&c.step<=5)||!Object.values(s.days).every(n=>Number.isInteger(n)&&n>0))throw Error();if(accountMode||!confirm('Replace your local study progress with this backup?'))return;state={...state,cards:s.cards,days:s.days,passages:s.passages,attempts:s.attempts,correct:s.correct};save();render()}catch{alert('Invalid progress backup. Your existing progress was not changed.')} }});
+document.addEventListener('change',async e=>{if(e.target.id==='global-speed'){setAudioSpeed(Number(e.target.value));return;}if(e.target.id==='comp-speed'){compSpeed(Number(e.target.value));return;}if(e.target.id==='category'){category=e.target.value;listItems()}if(e.target.id==='newOnly'){onlyNew=e.target.checked;listItems()}if(e.target.id==='import'){if(accountMode)return;let file=e.target.files[0];if(!file)return;try{let s=JSON.parse(await file.text());if(!s||typeof s.cards!=='object'||typeof s.days!=='object'||typeof s.passages!=='object'||!s.cards||!s.days||!s.passages||!Number.isInteger(s.attempts)||!Number.isInteger(s.correct)||s.correct<0||s.attempts<s.correct||!Object.values(s.cards).every(c=>c&&Number.isFinite(c.due)&&Number.isInteger(c.step)&&c.step>=0&&c.step<=5)||!Object.values(s.days).every(n=>Number.isInteger(n)&&n>0))throw Error();if(accountMode||!confirm('Replace your local study progress with this backup?'))return;state={...state,cards:s.cards,days:s.days,passages:s.passages,attempts:s.attempts,correct:s.correct};save();render()}catch{alert('Invalid progress backup. Your existing progress was not changed.')} }});
 load(location.hash.slice(1)||'home');
