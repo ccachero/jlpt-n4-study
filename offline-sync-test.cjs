@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),core=require('./sync-core.js');
+const map=new Map(),events=[],uploads=[];let handler,progress;
+const store={get length(){return map.size},key:i=>[...map.keys()][i],getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+const bridge={guest:()=>core.blank(),account:(active,p,h)=>{events.push(active);progress=p;handler=h},update:p=>{progress=p},status(){}};
+const sandbox={console,localStorage:store,navigator:{onLine:false},crypto:{randomUUID:(()=>{let n=0;return()=>String(++n)})()},window:{N4Study:bridge,N4SyncCore:core,addEventListener(){}},document:{addEventListener(){}}};
+vm.createContext(sandbox);vm.runInContext(fs.readFileSync('cloud-sync.js','utf8').replace('if(bridge&&core)init();',''),sandbox);
+const run=s=>vm.runInContext(s,sandbox);
+store.setItem('nihongo-n4-sync-v1:last-account',JSON.stringify({uid:'owner',email:'test@example.com'}));
+run('cachedAccount()');assert.equal(events.at(-1),true);assert.equal(run('ctx.verified'),false);
+handler({...core.blank(),attempts:1,correct:1,passages:{ar0:true}});
+assert.equal(run('ctx.pending.size'),1);
+assert.equal([...map.keys()].filter(k=>k.includes('owner:event:')).length,1);
+sandbox.navigator.onLine=true;
+sandbox.mockAPI={setDoc:(ref,e)=>{uploads.push({ref,e});return Promise.resolve()},doc:(_db,...p)=>p.join('/'),collection:()=>({}),onSnapshot:()=>()=>{}};
+run('api=mockAPI;auth={currentUser:{uid:"other"}};db={};flush(ctx)');assert.equal(uploads.length,0);
+run('auth.currentUser={uid:"owner",email:"test@example.com"};activate(auth.currentUser)');assert.equal(run('ctx.verified'),true);assert.equal(uploads.length,1);assert.equal(uploads[0].ref.startsWith('users/owner/events/'),true);
+run('activate(null)');assert.equal(events.at(-1),false);assert.equal(store.getItem('nihongo-n4-sync-v1:last-account'),null);
+console.log('PASS: offline cached identity, pending persistence, no upload before same-account verification, account sign-out.');

@@ -20,7 +20,7 @@ function save(){try{
 function syncPanel(){
  const panel=$('#sync-panel');if(!panel)return;
  panel.innerHTML='<h2>Cloud sync</h2><p id="sync-message" role="status" aria-live="polite">'+esc(syncUI.status)+'</p>'+
- (syncUI.signedIn?'<p class="muted">Signed in as '+esc(syncUI.email||'Google account')+'. Your study progress is private to this account.</p><div class="row"><button id="sync-signout" '+(syncUI.busy?'disabled':'')+'>Sign out</button><button id="sync-retry" '+(syncUI.busy?'disabled':'')+'>Sync now</button>'+(syncUI.canImport?'<button id="sync-import" class="primary">Import this device’s guest progress</button>':'')+'</div>':
+ (syncUI.signedIn?'<p class="muted">Signed in as '+esc(syncUI.email||'Google account')+'. Your study progress is private to this account.</p><div class="row"><button id="sync-signout" '+(syncUI.busy||!syncUI.ready?'disabled':'')+'>Sign out</button><button id="sync-retry" '+(syncUI.busy?'disabled':'')+'>Sync now</button>'+(syncUI.canImport?'<button id="sync-import" class="primary">Import this device’s guest progress</button>':'')+'</div>':
  '<button id="sync-signin" class="primary" '+(!syncUI.ready||syncUI.busy?'disabled':'')+'>Sign in with Google</button><p class="notice">Guest progress remains on this browser. Sign in on each device using the same Google account.</p>')+
  (syncUI.canImport?'<p class="notice">Import your existing guest progress once per browser. If you previously copied backups between devices, import only once to avoid duplicate history.</p>':'');
  const label=$('#sync-nav');if(label)label.textContent=syncUI.signedIn?'Cloud sync · Account':'Cloud sync';
